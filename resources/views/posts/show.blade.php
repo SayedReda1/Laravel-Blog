@@ -23,7 +23,7 @@
       Creator Info
     </div>
     <div class="card-body">
-      <h5 class="card-title">Author: {{ $post->author ?? "Unknown" }}</h5>
+      <h5 class="card-title">Created by: {{ $post->user->name ?? "Unknown" }}</h5>
       <p class="card-text">
         Created At: {{ $post->created_at->setTimezone("Africa/Cairo")->format("F jS, Y h:i A") }}
       </p>

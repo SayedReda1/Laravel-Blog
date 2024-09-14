@@ -18,8 +18,16 @@
       <textarea name="description" class="form-control" rows="3">{{$post->description}}</textarea>
     </div>
     <div class="mb-3">
-      <label for="author" class="form-label">Author</label>
-      <input type="text" name="author" class="form-control" value="{{$post->author ?? "Unknown"}}">
+      <label for="user" class="form-label">user</label>
+      <select name="user_id" class="form-select">
+        @foreach ($users as $user)
+          @if ($post->user_id == $user->id)
+            <option value="{{$user->id}}" selected>{{$user->name}}</option>
+          @else
+            <option value="{{$user->id}}">{{$user->name}}</option>
+          @endif
+        @endforeach
+      </select>
     </div>
     <button type="submit" class="btn btn-success">Update</button>
   </form>

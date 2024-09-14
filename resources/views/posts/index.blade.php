@@ -26,7 +26,7 @@
       <tr>
         <th scope="col">#</th>
         <th scope="col">Title</th>
-        <th scope="col">Author</th>
+        <th scope="col">Created by</th>
         <th scope="col">Created at</th>
         <th scope="col">Actions</th>
       </tr>
@@ -37,7 +37,7 @@
       <tr>
         <th>{{ $post->id }}</th>
         <td>{{ $post->title }}</td>
-        <td>{{ $post->author ?? "Unknown" }}</td>
+        <td>{{ $post->user->name ?? "Unknown" }}</td>
         <td>{{ $post->created_at->setTimezone("Africa/Cairo")->format("F jS, Y h:i A") }}</td>
         <td>
           <a href="{{route('posts.show', $post->id)}}" class="btn btn-info">
