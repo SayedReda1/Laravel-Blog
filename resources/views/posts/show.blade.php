@@ -3,8 +3,22 @@
 @section("title") {{$post->title}} @endsection
 
 @section('content')
-<!-- Post Info Card -->
+
 <div class="container mt-5">
+  <!-- Alert from edit -->
+  @if (Session::has('success'))
+  <div class="alert alert-success alert-dismissible" role="alert">
+    <div>{{ Session::get('success') }}</div>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  @elseif (Session::has('error'))
+  <div class="alert alert-danger alert-dismissible" role="alert">
+    <div>{{ Session::get('error') }}</div>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  @endif
+  
+  <!-- Post Info Card -->
   <div class="card mb-3">
     <div class="card-header">
       Post Info

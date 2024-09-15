@@ -77,12 +77,12 @@ class PostController extends Controller
         ]);
 
         if ($status) {
-            return redirect(route('posts.index'))->with(
+            return redirect(route('posts.show', $request->id))->with(
                 'success',
                 'Post has been updated successfully!'
             );
         } else {
-            return redirect(route('posts.index'))->with(
+            return redirect(route('posts.show', $request->id))->with(
                 'error',
                 'Post couldn\'t be updated!'
             );
