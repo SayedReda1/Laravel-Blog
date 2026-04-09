@@ -5,39 +5,31 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class PostController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        // User::create([
-        //     'name' => 'sayed',
-        //     'email' => 'sayed@test.com',
-        //     'password' => 'test1234'
-        // ]);
-        // User::create([
-        //     'name' => 'ahmed',
-        //     'email' => 'ahmed@test.com',
-        //     'password' => 'test1234'
-        // ]); 
-
-        $posts = Post::with('user')->get();
+        $posts = Post::orderBy('created_at', 'desc')->get();
         return view('posts.index', ['posts' => $posts]);
     }
 
-    public function show($id)
+    public function show($id): View
     {
-        $post = Post::with('user')->findOrFail($id);
+        $post = Post::findOrFail($id);
         return view('posts.show', ['post' => $post]);
     }
 
     public function create()
     {
+        // All users and ids for the dropdown
         $users = User::all(['id', 'name']);
         return view('posts.create', ['users' => $users]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         // Store in the database
         $post = new Post;
@@ -59,18 +51,18 @@ class PostController extends Controller
         }
     }
 
-    public function edit($id)
+    public function edit($id): View
     {
-        $post = Post::with('user')->findOrFail($id);
+        $post = Post::findOrFail($id);
         $users = User::all(['id', 'name']);
 
         return view('posts.edit', ['post' => $post, 'users' => $users]);
     }
 
-    public function update(Request $request)
+    public function update(Request $request): RedirectResponse
     {
         // Update database
-        $status = Post::find($request->id)->update([
+        $status = Post::where('id', $request->id)->update([
             'title' => $request->title,
             'description' => $request->description,
             'user_id' => $request->user_id
@@ -89,10 +81,10 @@ class PostController extends Controller
         }
     }
 
-    public function destroy(Request $request)
+    public function destroy(Request $request): RedirectResponse
     {
         // Delete from database
-        $status = Post::find($request->id)->delete();
+        $status = Post::where('id', $request->id)->delete();
 
         if ($status) {
             return redirect(route('posts.index'))->with(

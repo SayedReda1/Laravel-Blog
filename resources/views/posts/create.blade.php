@@ -9,15 +9,16 @@
     @csrf
     <div class="mb-3">
       <label for="title" class="form-label">Title</label>
-      <input type="text" name="title" class="form-control">
+      <input type="text" name="title" class="form-control" required>
     </div>
     <div class="mb-3">
       <label for="desciption" class="form-label">Description</label>
-      <textarea name="description" class="form-control" rows="3"></textarea>
+      <textarea name="description" class="form-control" rows="3" required></textarea>
     </div>
     <div class="mb-3">
-      <label for="user" class="form-label">user</label>
+      <label for="user" class="form-label">Created by</label>
       <select class="form-select" name="user_id">
+        <option value="">undefined</option>
         @foreach ($users as $user)
         <option value="{{$user->id}}">{{$user->name}}</option>
         @endforeach

@@ -18,14 +18,11 @@
       <textarea name="description" class="form-control" rows="3">{{$post->description}}</textarea>
     </div>
     <div class="mb-3">
-      <label for="user" class="form-label">user</label>
-      <select name="user_id" class="form-select">
+      <label for="user" class="form-label">Created by</label>
+      <select name="user_id" class="form-select" required>
+        <option value="">Undefined</option>
         @foreach ($users as $user)
-          @if ($post->user_id == $user->id)
-            <option value="{{$user->id}}" selected>{{$user->name}}</option>
-          @else
-            <option value="{{$user->id}}">{{$user->name}}</option>
-          @endif
+        <option @selected($user->id == $post->user_id) value="{{$user->id}}">{{$user->name}}</option>
         @endforeach
       </select>
     </div>

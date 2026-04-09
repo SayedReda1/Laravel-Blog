@@ -17,7 +17,7 @@
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
   @endif
-  
+
   <!-- Post Info Card -->
   <div class="card mb-3">
     <div class="card-header">
@@ -37,7 +37,8 @@
       Creator Info
     </div>
     <div class="card-body">
-      <h5 class="card-title">Created by: {{ $post->user->name ?? "Unknown" }}</h5>
+      <h5 class="card-title">Name: {{ !is_null($post->user_id) ? $post->user->name : "Undefined" }}</h5>
+      <p class="card-text">Email: {{ !is_null($post->user_id) ? $post->user->email : "Undefined" }}</p>
       <p class="card-text">
         Created At: {{ $post->created_at->setTimezone("Africa/Cairo")->format("F jS, Y h:i A") }}
       </p>

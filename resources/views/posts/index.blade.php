@@ -37,7 +37,7 @@
       <tr>
         <th>{{ $post->id }}</th>
         <td>{{ $post->title }}</td>
-        <td>{{ $post->user->name ?? "Unknown" }}</td>
+        <td>{{ !is_null($post->user_id) ? $post->user->name : "Undefined" }}</td>
         <td>{{ $post->created_at->setTimezone("Africa/Cairo")->format("F jS, Y h:i A") }}</td>
         <td>
           <a href="{{route('posts.show', $post->id)}}" class="btn btn-info">
@@ -49,7 +49,7 @@
           <form action="{{route('posts.destroy', $post->id)}}" method="post" class="d-inline delete-form">
             {{method_field('delete')}}
             <input type="hidden" name="_token" value="{{csrf_token()}}">
-            <button type="submit" class="btn btn-danger">Remove</button>
+            <button type="submit" class="btn btn-danger">Delete</button>
           </form>
         </td>
       </tr>
@@ -63,7 +63,7 @@
   </table>
 
   <!-- Modal -->
-  <div class="modal fade" tabindex="-1" id="delete-modal">
+  <!-- <div class="modal fade" tabindex="-1" id="delete-modal">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
@@ -74,28 +74,34 @@
           <p>You will delete this post <strong>PERMENENTLY!</strong></p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
           <button type="button" class="btn btn-danger" id="modal-delete-btn">Delete</button>
         </div>
       </div>
     </div>
-  </div>
+  </div> -->
 
 </div>
 @endsection
 
 @section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
   document.querySelectorAll('.delete-form').forEach(form => {
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      // Setting delete button function
-      document.querySelector('#modal-delete-btn').addEventListener('click', (event) => {
-        modal.hide();
-        form.submit();
-      })
-      const modal = new bootstrap.Modal('#delete-modal');
-      modal.show();
+      Swal.fire({
+        title: "Are you sure to delete this post?",
+        icon: "question",
+        confirmButtonText: "Delete",
+        confirmButtonColor: "#dc3545",
+        showCancelButton: true,
+      }).then((result) => {
+        /* Read more about isConfirmed, isDenied below */
+        if (result.isConfirmed) {
+          form.submit();
+        }
+      });
     });
   });
 </script>
